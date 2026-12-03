@@ -1,43 +1,51 @@
 
+## 🌐 DNS Architecture & Practical Demo
 
-https://github.com/user-attachments/assets/71881868-c796-4088-8396-0d78c8791292
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>DNS Resolution Architecture</strong>
+<br><br>
+<img src="https://github.com/user-attachments/assets/78c869c3-c6db-4cce-9fca-54d87b4ca05d"
+     width="100%"
+     alt="DNS Architecture">
+</td>
 
-[README (3).md](https://github.com/user-attachments/files/35829692/README.3.md)
+<td width="50%" align="center">
+<strong>DNS Practical Demonstration</strong>
+<br><br>
+<video src="https://github.com/user-attachments/assets/71881868-c796-4088-8396-0d78c8791292" controls>
+<a href="https://github.com/user-attachments/assets/71881868-c796-4088-8396-0d78c8791292">Watch DNS Demo</a>
+</video>
+</td>
+</tr>
+</table>
 
-# 🌐 DNS – Domain Name System
 
-A concise learning repository covering how DNS translates human-readable domain names into IP addresses, how DNS records work, and how to troubleshoot name-resolution issues using Linux tools.
 
-## 🏗️ DNS Resolution Architecture
-
-The diagram below shows the lookup flow for `www.netflix.com`, from the user's browser and recursive resolver through the DNS hierarchy.
-
-![DNS Resolution Architecture](images/dns-resolution-architecture.png)
-
-> **Note:** `203.0.113.42` is an illustrative documentation IP address, not Netflix's actual IP address.
 
 ## 🔄 How DNS Resolution Works
 
-1. **User query:** The browser/operating system needs the IP address for `www.netflix.com`.
-2. **Recursive resolver:** The configured DNS resolver checks its cache. If it has no valid cached answer, it starts a lookup.
-3. **Root server:** The resolver asks a DNS root server where to find the `.com` TLD servers.
-4. **TLD server:** The resolver asks a `.com` TLD server for the authoritative nameservers for `netflix.com`.
-5. **Authoritative nameserver:** The resolver asks the domain's authoritative nameserver for the requested record.
-6. **DNS response:** The authoritative server returns the requested DNS answer (for example, an A record).
-7. **Resolver response:** The recursive resolver returns the answer to the user's device and may cache it according to its TTL.
-8. **Connection:** The browser can use the returned IP address to connect to the website.
+1. **User Query:** The browser or operating system requests the IP address of `www.netflix.com`.
+2. **Recursive Resolver:** Checks its DNS cache. If no valid answer exists, it starts the lookup.
+3. **Root Server:** Directs the resolver to the `.com` TLD servers.
+4. **TLD Server:** Provides the authoritative nameservers for `netflix.com`.
+5. **Authoritative Nameserver:** Returns the requested DNS record.
+6. **DNS Response:** The authoritative server provides the requested IP address or other DNS record.
+7. **Resolver Response:** Returns the answer to the user's device and caches it according to TTL.
+8. **Connection:** The browser uses the resolved IP address to connect to the website.
 
-*The numbered flow is a simplified recursive DNS lookup. A resolver may answer from cache and skip some or all upstream queries.*
+*Note: This is a simplified recursive DNS lookup. Cached responses can eliminate the need for upstream queries.*
 
 ## 🧩 Main DNS Components
 
 | Component | Responsibility |
 |---|---|
-| **Stub resolver** | Client-side resolver on the user's device; sends DNS queries to a recursive resolver. |
-| **Recursive resolver** | Finds the answer on the client's behalf and caches responses. |
-| **Root server** | Directs the resolver to the relevant top-level domain (TLD) servers. |
-| **TLD server** | Directs the resolver to the domain's authoritative nameservers. |
-| **Authoritative nameserver** | Stores and returns DNS records for its zones. |
+| **Stub Resolver** | Client-side resolver that sends DNS queries to a recursive resolver. |
+| **Recursive Resolver** | Performs DNS lookups on behalf of clients and caches responses. |
+| **Root Server** | Directs queries to the appropriate TLD servers. |
+| **TLD Server** | Directs queries to authoritative nameservers. |
+| **Authoritative Nameserver** | Stores and returns DNS records for its zones. |
 
 ## 📚 Common DNS Records
 
@@ -45,23 +53,23 @@ The diagram below shows the lookup flow for `www.netflix.com`, from the user's b
 |---|---|
 | **A** | Maps a hostname to an IPv4 address. |
 | **AAAA** | Maps a hostname to an IPv6 address. |
-| **CNAME** | Creates an alias from one hostname to another hostname. |
+| **CNAME** | Creates an alias for another hostname. |
 | **MX** | Specifies mail servers for a domain. |
-| **NS** | Identifies the authoritative nameservers for a domain. |
-| **TXT** | Stores text data, often used for domain verification and email policies. |
+| **NS** | Identifies authoritative nameservers. |
+| **TXT** | Stores text information for verification and email policies. |
 
 ## 🔌 DNS Ports and Protocols
 
-- **UDP port 53:** Used for most standard DNS queries.
-- **TCP port 53:** Used when a response requires TCP and for operations such as zone transfers.
+- **UDP Port 53:** Used for most standard DNS queries.
+- **TCP Port 53:** Used for DNS responses requiring TCP and operations such as zone transfers.
 
 ## 🧪 Useful Linux DNS Commands
 
 ```bash
-# Query a domain using the system's configured resolver
+# Query a domain
 nslookup example.com
 
-# Display detailed DNS response information
+# Detailed DNS information
 dig example.com
 
 # Query specific record types
@@ -74,40 +82,38 @@ dig example.com TXT
 # Query a specific DNS resolver
 dig @8.8.8.8 example.com
 
-# Display the resolver configuration (Linux)
+# Check DNS resolver configuration
 cat /etc/resolv.conf
 ```
 
 ## 🧠 Key Concepts to Remember
 
-- DNS is a **distributed, hierarchical naming system**.
-- A recursive resolver performs lookups for clients; authoritative nameservers provide records for their zones.
-- DNS responses can be cached. **TTL (Time to Live)** controls how long a cached record may be retained.
-- DNS maps names to records; it does not itself establish the application's HTTP or HTTPS connection.
+- DNS is a distributed and hierarchical naming system.
+- Recursive resolvers perform lookups on behalf of clients.
+- Authoritative nameservers provide DNS records for their zones.
+- **TTL (Time to Live)** determines how long a DNS response can be cached.
+- DNS resolves domain names; HTTP/HTTPS handles application communication.
 
 ## 📂 Repository Structure
 
 ```text
-DNS-Notes/
-├── README.md
-├── images/
-│   └── dns-resolution-architecture.png
-├── notes/
-│   ├── dns-basics.md
-│   ├── dns-records.md
-│   └── dns-commands.md
-└── videos/
-    └── (optional demonstrations)
+tornhub/
+└── DNS/
+    ├── README.md
+    ├── DNS Domain Resolution Flow Infographic.png
+    └── Video-54059 (1).mp4
 ```
 
 ## ✅ Learning Checklist
 
+- [ ] Understand DNS architecture.
 - [ ] Explain recursive and authoritative DNS.
-- [ ] Trace a lookup through Root → TLD → Authoritative nameserver.
+- [ ] Understand Root → TLD → Authoritative resolution.
 - [ ] Identify common DNS record types.
-- [ ] Explain caching and TTL.
-- [ ] Use `dig` and `nslookup` to troubleshoot DNS.
+- [ ] Understand DNS caching and TTL.
+- [ ] Practice `dig` and `nslookup`.
+- [ ] Troubleshoot DNS resolution issues.
 
 ---
 
-**Learning workflow:** Understand → Trace the flow → Run commands → Troubleshoot → Revise
+**Learning Workflow:** Understand → Trace → Implement → Troubleshoot → Revise
