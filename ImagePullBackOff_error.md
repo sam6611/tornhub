@@ -1,3 +1,8 @@
+
+
+https://github.com/user-attachments/assets/051be5b6-7d3b-45eb-b09e-73dc0bf201aa
+
+
 # Kubernetes ImagePullBackOff
 
 ## Overview
